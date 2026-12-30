@@ -87,9 +87,13 @@ struct QuestionListComp {
   build() {
     Refresh({ refreshing: $$this.isRefreshing }) {
       List() {
-        ForEach(this.list, (question: QuestionItem) => {
-          QuestionItemComp({ item: question })
-        })
+        Repeat<QuestionItem>(this.list)
+          .each((question: RepeatItem<QuestionItem>) => {
+            ListItem() {
+              QuestionItemComp({ item: question.item })
+            }
+          })
+          .virtualScroll()
         // 加载更多
         this.loadMoreBuilder()
       }
